@@ -1,0 +1,30 @@
+name: First workflow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  DAY_OF_WEEK: Wednesday
+
+jobs:
+  greeting_job:
+    runs-on: ubuntu-latest
+    env:
+      Greeting: Hello
+    steps:
+      - name: Say hello using workflow and job variables
+        run: echo "$Greeting $First_Name. Today is $DAY_OF_WEEK!"
+        env:
+          First_Name: Mona
+
+      - name: Say hello using a repository configuration variable
+        env:
+          TRAINEE_NAME: ${{ vars.TRAINEE_NAME }}
+        run: |
+          if [ -z "$TRAINEE_NAME" ]; then
+            echo "Set repository variable TRAINEE_NAME under Settings > Secrets and variables > Actions > Variables"
+            exit 1
+          fi
+          echo "Hello, $TRAINEE_NAME — welcome to GitHub Actions!"
